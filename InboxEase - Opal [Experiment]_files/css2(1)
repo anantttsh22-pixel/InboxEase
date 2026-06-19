@@ -1,0 +1,8 @@
+@font-face {
+  font-family: 'Edu SA Beginner';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=rnC_-xRb1x-1lHXnLaZZ2xOoLIGfU3L82irpr_3C9wE6fohqFgEUR1vh0TVkk2YceFAiaWg_2syG1A&skey=ce3d39e553c36413&v=v5) format('woff2');
+  unicode-range: U+2e, U+41, U+4f, U+61-65, U+67-69, U+6c, U+6e-70, U+72-75, U+77, U+79;
+}

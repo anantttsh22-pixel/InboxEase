@@ -1,0 +1,111 @@
+import "./modulepreload-polyfill-DvzacyrX.js";
+import { C as h, a as p } from "./oauth-DwAJXYjp.js";
+import { S as E, a as S, g as w, d as L, i as d, h as C, f as P, e as A, b as _ } from "./logger-0GtFM52e.js";
+const { consentGranted: R, required: q } = N();
+function N() {
+  const r = window.glue?.CookieNotificationBar, l = (t) => {
+    if (!t?.instance) return Promise.resolve();
+    const o = t.status.ACCEPTED;
+    return t.instance.status === o ? Promise.resolve() : new Promise((a) => {
+      t.instance.listen("loaded", (n) => {
+        n.detail.status === o && a();
+      }), t.instance.listen("statuschange", (n) => {
+        n.detail.status === o && a();
+      });
+    });
+  }, i = (t) => t?.instance ? new Promise((o) => {
+    let a = !1;
+    const n = (e) => {
+      a || (a = !0, o(e));
+    };
+    t.instance.listen("loaded", (e) => {
+      n(e.detail.required === !0 && e.detail.eea !== !0);
+    }), requestAnimationFrame(() => {
+      if (a) return;
+      const e = document.querySelector(
+        ".glue-cookie-notification-bar-control"
+      );
+      e && !e.hasAttribute("aria-hidden") && n(!0);
+    });
+  }) : Promise.resolve(!1);
+  if (r?.instance)
+    return {
+      consentGranted: l(r),
+      required: i(r)
+    };
+  if (document.querySelector('script[src*="cookienotificationbar"]')) {
+    let t, o;
+    const a = new Promise((e) => {
+      t = e;
+    }), n = new Promise((e) => {
+      o = e;
+    });
+    return window.glueCookieNotificationBarLoaded = () => {
+      const e = window.glue?.CookieNotificationBar;
+      e ? (l(e).then(t), i(e).then(o)) : (t(), o(!1));
+    }, { consentGranted: a, required: n };
+  }
+  return {
+    consentGranted: Promise.resolve(),
+    required: Promise.resolve(!1)
+  };
+}
+G();
+async function G() {
+  const r = h.SHELL_GUEST_ORIGIN;
+  if (!r || r === "*")
+    return;
+  const l = document.querySelector("iframe#opal-app");
+  if (!l?.contentWindow) {
+    console.error("Could not find #opal-app iframe");
+    return;
+  }
+  const i = "Shell Host", t = h.SHELL_PREFIX, o = new URL(window.location.href), a = t && (o.pathname === t || o.pathname.startsWith(`${t}/`)) ? o.pathname.slice(t.length) : o.pathname, n = new URL(
+    "_app" + a + o.search + o.hash,
+    r
+  );
+  n.searchParams.set(E, window.location.origin), l.src = n.href;
+  let e;
+  if (h.FAKE_MODE) {
+    const { FakeModeOpalShell: s } = await import("./fake-mode-opal-shell-C-E8dHCn.js");
+    e = new s();
+  } else {
+    const s = new S();
+    e = s, R.then(() => s.enableAnalytics()), s.cookieBarRequired = q;
+  }
+  const c = {}, u = w();
+  window.addEventListener("message", (s) => {
+    if (s.isTrusted && s.source === l.contentWindow && s.origin === r && typeof s.data == "object" && s.data !== null && s.data.type === L) {
+      u.log(
+        d(
+          "Received establish MessageChannel request from",
+          s.origin
+        ),
+        i
+      ), c.value ? (u.log(
+        d(
+          "Discarding previous guest, iframe must have navigated"
+        ),
+        i
+      ), c.value.guest[C](), c.value.port.close()) : p(
+        (m) => (
+          // Note we box the guest so that this callback doesn't need to be
+          // re-attached when the guest is replaced due to navigation.
+          c.value?.guest.receiveFromEmbedder(m)
+        )
+      ), u.log(
+        d(
+          "Sending establish MessageChannel response"
+        ),
+        i
+      );
+      const f = s.ports[0];
+      f.postMessage({ type: P }), u.log(d("Exposing host API"), i), A(e, f), u.log(
+        d("Connecting to guest API"),
+        i
+      );
+      const g = _(f);
+      c.value = { port: f, guest: g };
+    }
+  });
+}

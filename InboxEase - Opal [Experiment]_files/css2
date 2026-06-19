@@ -1,0 +1,26 @@
+/*
+ * See: https://fonts.google.com/license/googlerestricted
+ */
+@font-face {
+  font-family: 'Google Symbols';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/l/font?kit=HhyNU5Ak9u-oMExPeInvcuEmPpEMze0H72xgJMx4W96AS6z5xVEm_hPDAkgTFI8LxCLtBGQqB1r3NTMvI5pKVoE8uVtw_2wITqOwsZse7njqaP41uiG-SYSzm1POeMCBz9_UUMflY3lwGjqDdJuEDkeoybdktrmziWX7pPJ4guZyCWIh0QmCSD6hNTzGUmoJz18ZpoK-BnQ--PhO5hV5JpnMhdQd6WtDbRQhfcY-MFLww8wd7_Y9qoHjNckV-eF6n_RbESWpUxAHFwSO0d6N9SMUt-ky-PbIVg&skey=f8ec4d50247dc1c1&v=v438) format('woff2');
+}
+
+.google-symbols {
+  font-family: 'Google Symbols';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
